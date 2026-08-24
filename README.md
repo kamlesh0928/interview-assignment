@@ -86,7 +86,14 @@ The implementation should return `404` when the task does not exist and `403` wh
 
 Complete these steps before starting the assignment:
 
-1. Install the dependencies for both applications:
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/kamlesh0928/interview-assignment
+   cd interview-assignment
+   ```
+
+2. Install the dependencies for both applications:
 
    ```bash
    cd backend
@@ -95,26 +102,26 @@ Complete these steps before starting the assignment:
    npm install
    ```
 
-2. Create a new Git branch for your solution:
+3. Create a new Git branch for your solution:
 
    ```bash
    git checkout -b <your-name>
    ```
 
-3. During the interview, obtain the MongoDB connection string and add it to the backend environment configuration as instructed.
+4. During the interview, obtain the MongoDB connection string and add it to the backend environment configuration as instructed.
 
-4. Start the application:
+5. Start the application:
 
    ```bash
    npm run dev
    ```
 
-5. Run the backend test suite from the `backend` directory:
+6. Run the backend test suite from the `backend` directory:
 
    ```bash
    npm run test
    ```
 
-6. When all test cases pass, commit your changes and create a **Pull Request** in this repository.
+7. When all test cases pass, commit your changes and create a **Pull Request** in this repository.
 
 ### The assignment is complete when the existing test suite passes without any test changes or skips.
