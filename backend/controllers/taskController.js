@@ -84,7 +84,7 @@ const updateTask = async (req, res, next) => {
   try {
     const task = await Task.findById(req.params.id);
 
-    if (task) {
+    if (!task) {
       return res.status(404).json({ message: "Task not found" });
     }
 
@@ -94,7 +94,7 @@ const updateTask = async (req, res, next) => {
         .json({ message: "Not authorized to update this task" });
     }
 
-    const { title, status, priority } = req.body;
+    const { title, description, status, priority, dueDate } = req.body;
 
     if (title !== undefined) task.title = title;
     if (description !== undefined) task.description = description;
@@ -102,7 +102,7 @@ const updateTask = async (req, res, next) => {
     if (priority !== undefined) task.priority = priority;
     if (dueDate !== undefined) task.dueDate = dueDate;
 
-    const updatedTask = await updatedTask.save();
+    const updatedTask = await task.save();
 
     res.status(200).json(updatedTask);
   } catch (error) {
@@ -112,7 +112,7 @@ const updateTask = async (req, res, next) => {
 
 const deleteTask = async (req, res, next) => {
   try {
-    const task = await Task.findById(req.params);
+    const task = await Task.findById(req.params.id);
 
     if (!task) {
       return res.status(404).json({ message: "Task not found" });
@@ -124,7 +124,7 @@ const deleteTask = async (req, res, next) => {
         .json({ message: "Not authorized to delete this task" });
     }
 
-    await task.remove();
+    await task.deleteOne();
 
     res
       .status(200)
